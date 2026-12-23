@@ -1,0 +1,19 @@
+[workspace]
+resolver = "2"
+members = ["core", "app"]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2021"
+license = "MIT"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+debug = false
+strip = true
+
+# El núcleo numérico se optimiza incluso en modo debug, si no la fusión es inusable.
+[profile.dev.package.scan_core]
+opt-level = 3
