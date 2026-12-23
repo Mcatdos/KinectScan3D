@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=KinectScan 3D
+GenericName=Escáner 3D
+Comment=Escanea objetos, caras y cuerpos en 3D con el Kinect de Xbox 360
+Exec=kinectscan3d
+Icon=kinectscan3d
+Terminal=false
+Categories=Graphics;3DGraphics;Scanning;
+Keywords=kinect;3d;scanner;mesh;gaussian;splatting;
