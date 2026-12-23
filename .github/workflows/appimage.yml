@@ -1,0 +1,40 @@
+# Prueba el núcleo, compila el AppImage y lo publica en release/.
+# Versión nueva: subir `version` en Cargo.toml y hacer push a main.
+name: AppImage
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["release/**", "*.md"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: release
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Dependencias
+        run: sudo apt-get update && sudo apt-get install -y cmake pkg-config libusb-1.0-0-dev
+      - name: Pruebas
+        run: |
+          gcc -shared -fPIC -O2 core/tests/mock_freenect.c -o /tmp/mock.so
+          KINECTSCAN_FREENECT=/tmp/mock.so cargo test --locked --release -p scan_core
+      - name: AppImage
+        run: bash packaging/build-appimage.sh
+      - name: Publicar en release/
+        run: |
+          mkdir -p release
+          mv KinectScan3D-x86_64.AppImage release/
+          grep -m1 '^version' Cargo.toml | cut -d'"' -f2 > release/version.txt
+          git config user.name "kinectscan-ci"
+          git config user.email "kinectscan-ci@users.noreply.github.com"
+          git add release
+          git diff --cached --quiet && exit 0
+          git commit -m "KinectScan 3D $(cat release/version.txt): AppImage"
+          git pull --rebase origin main
+          git push origin HEAD:main
