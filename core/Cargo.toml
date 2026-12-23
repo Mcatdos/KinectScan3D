@@ -1,0 +1,9 @@
+[package]
+name = "scan_core"
+description = "Núcleo de KinectScan 3D: fusión TSDF, ICP, mallas, splats y acceso al Kinect (sin dependencias)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+# Intencionalmente vacío: todo el núcleo usa solo la biblioteca estándar.
