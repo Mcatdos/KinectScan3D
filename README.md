@@ -16,7 +16,7 @@ Escáner 3D para el **Kinect de Xbox 360** en Linux (CachyOS/Arch), escrito en R
 ```bash
 sudo pacman -S --needed git cmake base-devel pkgconf curl libusb rustup
 rustup default stable
-./packaging/build-appimage.sh --install-udev
+bash packaging/build-appimage.sh --install-udev
 ./KinectScan3D-x86_64.AppImage
 ```
 
